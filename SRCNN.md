@@ -32,3 +32,4 @@ powerful GPU로 효율적인 학습 가능, ReLU 로 인한 good quality의 빠�
 이미 image denoising 이나 post-deblurring denoising 등에서 multi-layer perceptron 이 적용된 연구가 존재한다.
 
 ## 3. Convolutional Neural Networks for Super-Resolution
+<img width="358" alt="fig2" src="https://user-images.githubusercontent.com/55138488/77151540-7dd85b00-6ad9-11ea-85f6-f6376c9ca823.PNG">
