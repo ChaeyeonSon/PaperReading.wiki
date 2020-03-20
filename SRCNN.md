@@ -37,6 +37,37 @@ _**X**_ : ground truth high-resolution image
 _**Y**_ : pre-processed(interpolated) input image  
 goal = _F(**Y**)_ as similar as possible to _**X**_  
 _F_ = 1. Patch extraction and representation 2. Non-linear mapping 3. Reconstruction  
-**Patch Extraction and Representation**  
 
+**Patch Extraction and Representation**  
+ 이미지에서 dense하게 patch를 추출하는 것은 filter를 convolve하는 것과 같다.  
+first layer operation F_1 : _F_1(Y)=max(0, W_1 * Y + B_1)_  
+W_1, B_1 = filter(size _c x f_1 x f_1 x n_1_), biases(n_1 dimensional vector) 이며 ReLU적용  
 <img width="358" alt="fig2" src="https://user-images.githubusercontent.com/55138488/77151540-7dd85b00-6ad9-11ea-85f6-f6376c9ca823.PNG">
+
+**Non-linear Mapping**  
+ second layer operation F_2 : _F_2(Y) = max(0, W_2 * Y + B_2)_  
+W_2 는 size _n_1 x 1 x 1 x n_2_, B_2 는 n_2-dimensional vector  
+non-linearity 추가를 위해 여러 layer 추가 가능하지만 complexity가 올라간다.  
+<img width="365" alt="fig3" src="https://user-images.githubusercontent.com/55138488/77153910-0eb13580-6ade-11ea-9b13-d36d385391c0.PNG">  
+
+**Reconstruction**  
+ 전통적인 방법에서 HR patch들이 average 되어 full image 를 구성하게 되는 것처럼 final HR image 구성 conv layer는  
+_F(Y) = W_3 * F_x(Y) + B_3_  ,  W_3 의 size는 _n_2 x f_3 x f_3 x c_, B_3 는 c-dimensional vector  
+W_3이 같은 image domain 에 있으면 단순 averaging filter, 아니라면 first projecting the coefficients onto image domain 후 averaging 으로 행동할 것이라 예상. 
+> (여기에서 image domain 이 무엇을 의미하는지..?)
+
+### 3.2 Relationship to Sparse-Coding-Based Methods
+Fig 3으로 볼 수 있듯 sparse-coding-based method 는 CNN으로 볼 수 있다. 하지만 전통적인 방식과 달리 논문의 non-linear operator는 fully feed-forward 하여 효율적으로 계산될 수 있다.  
+또 CNN에서는 전통적인 방식과 달리 LR dictionary, HR dictionary, non-linear mapping 이 모두 filter로 관련되어 optimize 될 수 있다.
+
+### 3.3 Loss Function
+Mean Squared Error 를 loss function 으로 사용하며 stochastic gradient descent 로 minimize. => high PSNR
+
+
+## 4. Experiment
+**Datasets** 91 images로 학습; Set5(5 images) : upscaling factors 2,3,4의 성능 평가; Set14(14 images) : upsacling factor 3의 성능 평가  
+
+**Comparisons** Sparse Coding, K-SVD, Neighbor embedding+locally linear embedding, Neighbor embedding+non-negative least squares, Anchored Neighborhood Regression  
+
+**Implementation Details** 학습 이미지에서 32x32로 랜덤 크롭된 sub-images를 ground truth image로, low-resolution sample 을 위해 sub-image를 적절한 Gaussian kernel로 blur 처리하고, upscaling factor 로 sub-sample 후, 같은 factor로 bicubic interpolation을 사용해 upscaling 적용. 대략 24800개의 sub-image로 학습 가능.  
+학습은 GTX 770으로 3일 정도 걸렸고, filter weight 는 random Gaussian distribution으로 intialize해서 사용하고, learning rate 는 첫번째와 두번째 필터에서는 10^-4, 세번째 필터에서는 10^-5를 사용.
