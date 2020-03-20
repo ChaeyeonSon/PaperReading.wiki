@@ -77,9 +77,9 @@ Running Time 역시 가장 빠른 것을 확인 가능.
 
 
 ## 5. Further Analyses
-**5.1 Learned Filters for Super_resolution**: 각 필터 들은 specific functionality를 가지며, 몇몇 거의 0에 가까운 dead filter 도 볼 수 있는데 충분히 오래 학습하면 나타나기도 한다.
-**5.2 Learning Super-Resolution from ImageNet**: 기존 데이터셋보다 ImageNet의 많고 다양한 데이터셋으로 학습을 했을 때 더욱 결과가 좋은 것을 볼 수 있다.
-**5.3 Filter Number & Size: ** filter 개수가 많을 수록 filter 크기 역시 reasonable한 수준에서 더 클 수록 더 좋은 결과를 얻을 수 있다. 하지만 속도는 느려지게 된다.
+**5.1 Learned Filters for Super_resolution**: 각 필터 들은 specific functionality를 가지며, 몇몇 거의 0에 가까운 dead filter 도 볼 수 있는데 충분히 오래 학습하면 나타나기도 한다.  
+**5.2 Learning Super-Resolution from ImageNet**: 기존 데이터셋보다 ImageNet의 많고 다양한 데이터셋으로 학습을 했을 때 더욱 결과가 좋은 것을 볼 수 있다.  
+**5.3 Filter Number & Size: ** filter 개수가 많을 수록 filter 크기 역시 reasonable한 수준에서 더 클 수록 더 좋은 결과를 얻을 수 있다. 하지만 속도는 느려지게 된다.  
 
 
 ## 6. Conclusion
