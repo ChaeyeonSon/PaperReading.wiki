@@ -15,7 +15,7 @@ VDSR 과 ESPCN 을 위주로 SRCNN포함 세가지 모델 비교
 ### ESPCN
 ![image](https://user-images.githubusercontent.com/55138488/77756304-425a0580-7072-11ea-96fe-6ba927861fb1.png)  
 > VDSR과는 다르게 x축이 커질수록 시간이 오래 걸림; 두 모델 모두 SRCNN보다 매우 빠른 속도 확인 가능  
-- 기존 SRCNN 등 : 처음 layer에서 interpolation 등으로 크기를 HR 만큼 키우고 시작 -> computational complexity, interpolation 자체도 ill-posed reconstruction 문제를 풀기위한 additional information 을 주지 않음.  
+- 기존 SRCNN 등 : 처음 layer에서 interpolation 등으로 크기를 HR 만큼 키우고 시작 -> computational complexity; interpolation 자체도 ill-posed reconstruction 문제를 풀기위한 additional information 을 주지 않음.  
 - SR operation을 CNN 에 포함, 해상도 증가는 네트워크의 맨 마지막 layer에 추가; super-resolve HR data from LR feature maps.
 - input resolution이 작기 때문에 작은 필터 사이즈로도 contextual information 충분히 얻을 수 있음.
 - Efficient sup-pixel convolution layer 적용  
@@ -61,7 +61,8 @@ single image 와 비디오 데이터에서도 실험. SRCNN과 같은 91개 imag
 
 ## Result & Conclusion
 ### VDSR
-대체로 네트워크가 깊을수록 성능이 좋다. filter size 가 3x3 면 depth D 일때 receptive field 는 2D+1 x 2D+1 이므로 작은 필터로도 큰 conceptual information 을 얻을 수 있고, 이는 high frequency 정보 추론에 이용된다.  
+대체로 네트워크가 깊을수록 성능이 좋다.  
+filter size 가 3x3 면 depth D 일때 receptive field 는 2D+1 x 2D+1 이므로 작은 필터로도 큰 conceptual information 을 얻을 수 있고, 이는 high frequency 정보 추론에 이용된다.  
 Residual Learning은 학습 시 수렴이 빠를 뿐아니라 뛰어난 성능을 보인다.  
 ![image](https://user-images.githubusercontent.com/55138488/77784070-3df71200-709d-11ea-83bd-3eb2c9b188d9.png)
 
