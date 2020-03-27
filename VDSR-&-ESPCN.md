@@ -53,7 +53,7 @@ scale factor r 에 대해 input size H x W x C, output size rH x rW x C
 SR operation 을 CNN 과정에 포함시키며 마지막 layer에서 수행하게 함.  
 **Efficient sub-pixel convolution layer.** upscaling에는 deconvolution(transpose convolution) 도 있지만 이 보다 해당 아이디어가 log_2(r^2) 배 빠르다.     
 ![image](https://user-images.githubusercontent.com/55138488/77778314-2b2c0f80-7094-11ea-8b0e-7c735645c64b.png)  
-periodic shuffling operator : ![image](https://user-images.githubusercontent.com/55138488/77778376-3ed77600-7094-11ea-9dfb-6d9df5769576.png) <- 앞의 구체적인 식을 통해 H x W x C*r^2 을 rH x rW x C 로 재배치 시켜준다.  
+Periodic shuffling operator : ![image](https://user-images.githubusercontent.com/55138488/77778376-3ed77600-7094-11ea-9dfb-6d9df5769576.png)<-앞의 구체적인 식을 통해 H x W x C*r^2 을 rH x rW x C 로 재배치 시켜준다.  
 MSE loss 사용.  
 relu 대신 tanh 사용 실험도 함.  
 100 epoch 넘어도 변화 없으면 학습 중지. initial learning rate 는 0.01 에서 final 0.0001까지  
@@ -66,10 +66,12 @@ Residual Learning은 학습 시 수렴이 빠를 뿐아니라 뛰어난 성능�
 ![image](https://user-images.githubusercontent.com/55138488/77784070-3df71200-709d-11ea-83bd-3eb2c9b188d9.png)
 
 하나의 모델에서 Multi-Scale 적용을 위해 학습동안 scale augmentation을 했으며, 여러 스케일을 학습시키는 것이 큰 스케일들에 대한 성능을 학습시키는 것을 확인했다.  
-![image](https://user-images.githubusercontent.com/55138488/77784783-70553f00-709e-11ea-8458-6167dbbdc100.png)SRCNN보다 성능이 우수한것을 확인 가능.
+![image](https://user-images.githubusercontent.com/55138488/77784783-70553f00-709e-11ea-8458-6167dbbdc100.png) SRCNN보다 성능이 우수한것을 확인 가능.
 ### ESPCN
 ![image](https://user-images.githubusercontent.com/55138488/77785831-18b7d300-70a0-11ea-8c3e-ef506d92a4d6.png)  
 > despite each filter is independent in LR space, our independent filters is actually smooth in the HR space after PS. 잘 이해가 되지 않는다... 왜 이걸로 인해 마지막 필터가 복잡한 패턴을 갖게 되는건지...
+
+
 SRCNN에 비해 paper의 마지막 필터가 다양한 피쳐맵에 대한 복잡한 패턴을 가지므로 더욱 meaningful representation을 갖는다고 할 수 있다.  
 relu 보다는 tanh 를 사용했을 때 결과가 더 좋으며, 데이터가 많을 수록 좋은 결과를 보임.  
 TNRD, SRCNN 모두 보다 좋은 결과를 얻었으며, TNRD 의 trainable nonlinearity function은 앞으로 탐구해볼 예정.  
