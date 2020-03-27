@@ -2,7 +2,7 @@
 VDSR : Accurate Image Super-Resolution Using Very Deep Convolutional Network  
 ESPCN : Real-Time Single Image and Video Super-Resolution Using an Efficient Sub-Pixel Convolution Neural Network  
 VDSR 과 ESPCN 을 위주로 SRCNN포함 세가지 모델 비교  
-- VDSR Keyword : Deep Network, Fast Convergence, Residual Learning, Gradient Clipping, Multi-scale SR  
+- VDSR Keyword : Deep Network, Fast Convergence, Residual Learning(output=f(x)+x), Gradient Clipping, Multi-scale SR  
 - ESPCN Keyword : SR operation at the end(input size != output size), Low Computational Cost, Efficient Sub-pixel Convolution, Periodic Shuffling(H x W x C*r^2 -> rH x rW x C), Similar Architecture with SRCNN
 
 ## 1. Introduction
