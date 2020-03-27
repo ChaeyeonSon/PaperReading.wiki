@@ -56,6 +56,7 @@ SR operation 을 CNN 과정에 포함시키며 마지막 layer에서 수행하�
 **Efficient sub-pixel convolution layer.** upscaling에는 deconvolution(transpose convolution) 도 있지만 이 보다 해당 아이디어가 log_2(r^2) 배 빠르다.     
 ![image](https://user-images.githubusercontent.com/55138488/77778314-2b2c0f80-7094-11ea-8b0e-7c735645c64b.png)  
 Periodic shuffling operator : ![image](https://user-images.githubusercontent.com/55138488/77778376-3ed77600-7094-11ea-9dfb-6d9df5769576.png)<-앞의 구체적인 식을 통해 H x W x C*r^2 을 rH x rW x C 로 재배치 시켜준다.  
+- training
 MSE loss 사용.  
 relu 대신 tanh 사용 실험도 함.  
 100 epoch 넘어도 변화 없으면 학습 중지. initial learning rate 는 0.01 에서 final 0.0001까지  
