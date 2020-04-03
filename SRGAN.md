@@ -19,3 +19,16 @@ SRGAN
 1. 16 blocks deep ResNet(SRResNet) optimized for MSE  
 2. GAN based Network(SRGAN) optimized for new perceptual loss(MSE-based content loss -> feature maps of the VGG network)  
 3. confirm with an extensive mean opinion score(MOS) test  
+
+## 2. Method  
+
+- **Adversarial network architecture**
+![image](https://user-images.githubusercontent.com/55138488/78382980-99cc1880-7612-11ea-97a6-88cdca465cdd.png)  
+![image](https://user-images.githubusercontent.com/55138488/78387810-e4519300-761a-11ea-8eb4-aaab0a004ac8.png)  
+학습의 기본적 원리는 generator G가 SR인지 실제 HR 인지 구별하도록 학습된 discriminator D 를 속이도록 학습하는 것이다. 따라서 generator가 real image 같은 solution을 만들어 내게 된다.
+
+- **Perceptual Loss function**
+![image](https://user-images.githubusercontent.com/55138488/78389239-60e57100-761d-11ea-8ba3-bf99def74693.png)<- content loss는 mse or VGG Loss  
+![image](https://user-images.githubusercontent.com/55138488/78389263-6ba00600-761d-11ea-93c4-b6d1a3f33457.png)<- phi_i,j 는 VGG19에서 i번째 max pooling layer 전 j번째 convolution에서 얻어진 feature map   
+![image](https://user-images.githubusercontent.com/55138488/78389595-ec5f0200-761d-11ea-986a-692db6b3f4fb.png)
+
