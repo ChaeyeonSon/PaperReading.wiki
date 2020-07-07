@@ -16,6 +16,12 @@ a deep network architecture for the pan sharpening problem
 기존의 대부분 loss
 ![image](https://user-images.githubusercontent.com/55138488/86762968-f875b800-c081-11ea-819d-07c2c500c59f.png)  
 For structural consistency,  
-![image](https://user-images.githubusercontent.com/55138488/86763137-13e0c300-c082-11ea-8aeb-df41199a95f6.png)  
+<img src = "https://user-images.githubusercontent.com/55138488/86763137-13e0c300-c082-11ea-8aeb-df41199a95f6.png" width="40%">  
 For spectral consistency,  
-![image](https://user-images.githubusercontent.com/55138488/86763251-29ee8380-c082-11ea-9a70-a1ba14c06473.png)  
+<img src = "https://user-images.githubusercontent.com/55138488/86763251-29ee8380-c082-11ea-9a70-a1ba14c06473.png" width="40%">  
+
+### 2.2 PanNet architecture  
+![image](https://user-images.githubusercontent.com/55138488/86764964-7e463300-c083-11ea-84de-2d01cff32f4e.png)  
+PanNet은 세번째 형태이지만 세개 다 실험; 첫번째는 spectra-mapping이 빠져있는 일반 resnet; 두번째는 spectra-mapping 추가(spectral preservation); 세번째는 high-pass domain training 까지 추가(structural preservation)  
+최종 loss는  
+<img src = "https://user-images.githubusercontent.com/55138488/86765140-bd748400-c083-11ea-9523-25dfef938479.png" width="40%"> 
