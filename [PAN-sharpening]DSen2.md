@@ -43,8 +43,8 @@ A={B2, B3, B4, B8}(GSD=10), B={B5, B6, B7, B8A, B11, B12}(GSD=20), C={B1, B9}(GS
 
 ### 4.3. Basic architecture   
 EDSR이 기본 구조로 사용  
-![image](https://user-images.githubusercontent.com/55138488/87339635-e0ba9a00-c581-11ea-8cca-3381646f28c0.png) ![image](https://user-images.githubusercontent.com/55138488/87339715-fc25a500-c581-11ea-88b9-8857f422a14f.png)  
-![image](https://user-images.githubusercontent.com/55138488/87339809-19f30a00-c582-11ea-9e22-49c086e21789.png) lambda=0.1  
+<img src="https://user-images.githubusercontent.com/55138488/87339635-e0ba9a00-c581-11ea-8cca-3381646f28c0.png" width="35%">  <img src="https://user-images.githubusercontent.com/55138488/87339715-fc25a500-c581-11ea-88b9-8857f422a14f.png" width="25%">  <img src="https://user-images.githubusercontent.com/55138488/87339809-19f30a00-c582-11ea-9e22-49c086e21789.png" width="30%">   
+lambda=0.1  
 BN이 없는 이유는 이미지의 flexibility를 줄이는 역할을 하기 때문이다.  
 skip connection -> complete network learns the additive correction from the bilinearly upsampled image to the desired ouput.??  
 ### 4.4. Deep and very deep networks  
