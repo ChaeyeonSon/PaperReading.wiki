@@ -30,5 +30,37 @@ Copernicus Services Data Hub에서 무료 다운 가능
 이 실험에서 2A(12.2016~ 11.2017), 2B(07.2017~ 11.2017)를 사용하였으며 global 하게 적용되도록 기후, 지형따라 다양하게 randomly 뽑히게하였고, undefined pixel이 있는 tile은 사용하지 않는다.  
 
 ## 4. Method  
-![image](https://user-images.githubusercontent.com/55138488/87337300-33925280-c57e-11ea-968d-4cdc65db400a.png)
+### 4.1. Simulation process  
+hr에서 lr로 spatial detail의 transfer는 scale-invariant 하므로 relative resolution 차이에만 의존한다. relations between bands of different resolutions are self-similar within the relevant scale range??  
+약한 self-similarity만 필요하므로 굳이 'blind' generative mapping은 필요 없다.  
+![image](https://user-images.githubusercontent.com/55138488/87337300-33925280-c57e-11ea-968d-4cdc65db400a.png)  
+scale invariance : 20m->10m는 40m>20m 로 downsampling 해서 학습; 10m 20m 60m 도 학습은 60m 120m 360m 로.  
+10m super-resolved band는 visual로만 체크.   
+### 4.2. 20m and 60m resolution network  
+A={B2, B3, B4, B8}(GSD=10), B={B5, B6, B7, B8A, B11, B12}(GSD=20), C={B1, B9}(GSD=60)  
+두개의 네트워크 순서대로 20m->10m; 60m->10m  
+<img src="https://user-images.githubusercontent.com/55138488/87339316-6558e880-c581-11ea-80fb-b8322c34ee95.png" width="40%"> <img src="https://user-images.githubusercontent.com/55138488/87339336-6d188d00-c581-11ea-9039-8be7293403bc.png" width="40%">
 
+### 4.3. Basic architecture   
+EDSR이 기본 구조로 사용  
+![image](https://user-images.githubusercontent.com/55138488/87339635-e0ba9a00-c581-11ea-8cca-3381646f28c0.png) ![image](https://user-images.githubusercontent.com/55138488/87339715-fc25a500-c581-11ea-88b9-8857f422a14f.png)  
+![image](https://user-images.githubusercontent.com/55138488/87339809-19f30a00-c582-11ea-9e22-49c086e21789.png) lambda=0.1  
+BN이 없는 이유는 이미지의 flexibility를 줄이는 역할을 하기 때문이다.  
+skip connection -> complete network learns the additive correction from the bilinearly upsampled image to the desired ouput.??  
+### 4.4. Deep and very deep networks  
+- d= 6, f=128 : 14 conv, 1.8M weights 
+- d= 32, f=256 : 66 conv, 37.8M weights  
+very deep이 학습 시간은 2배, 예측 시간은 5배까지 느리며 free parameter 증가 대비 gain 이 적다.  
+### 4.5. Training details  
+- 수렴이 빠르고 결과가 잘 전달되므로 L1 사용  
+- small random values with HeUniform method로 initialize.  
+- Adam variant of SGD, Nesterov momentum  
+- 32x32 for T, 96x96 for S patch로 학습 => low-level의 local texture와 small semantic structures(buildings, small waterbodies ...) 를 잡을 수 있다.  
+We do not expect the latter to hold much information
+about the local pixel values, instead there is a certain danger that the large-scale layout of a limited training set it is
+too unique to generalise to unseen locations.
+As our network is fully convolutional, it can process input images of arbitrary spatial extent w × h (after padding
+to a multiple of the patch size). The tile size in the prediction step is limited only by the on-board memory on the
+GPU. To avoid boundary artifacts from tiling, adjacent tiles
+are cropped with an overlap of 2 low-resolution input pixels, corresponding to 40 m for T2×, respectively 120 m for
+S6×.
