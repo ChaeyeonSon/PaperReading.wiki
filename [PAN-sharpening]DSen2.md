@@ -13,11 +13,22 @@ S2는 공짜로 world-wide coverage한 데이터를 사용할 수 있어 중요�
 합성 데이터에서 실험 결과-> mapping 은 large extent scale-invariant하며 reduced resolution에서 학습가능하다는 주장 지지.  
 single model에 대해 학습했음에도 S2 data의 광범위함 덕분에 특정 context에 overfit되지 않고 성능도 기존보다도 뛰어남.  
 
-특징 : 1. 높은 정확도의 모든 super-resolved band, 2. 더 좋은 spectral 특성 보존, 3. 좋아진 연산 속도, 4. retraining 없어도 S2만으로 글로벌한 적용, 5. end-2-end system, retrain도 가능, 6. free, publicly 이용가능한 코드와 네트워크 weight  
+**특징** : 1. 높은 정확도의 모든 super-resolved band, 2. 더 좋은 spectral 특성 보존, 3. 좋아진 연산 속도, 4. retraining 없어도 S2만으로 글로벌한 적용, 5. end-2-end system, retrain도 가능, 6. free, publicly 이용가능한 코드와 네트워크 weight  
 
 ## 2. Related Work
 
 ## 3. Input data  
 Sentinel 2A, 2B  
-남극 빼고 모든 지형 커버, 13 band의 multispectral images
+남극 빼고 모든 지형 커버, 13 band의 multispectral images  
+![image](https://user-images.githubusercontent.com/55138488/87336503-e95ca180-c57c-11ea-9e52-b99ab0431758.png)    
+10m와 20m : general land-cover mapping, 농경, 숲 등...  
+3개의 60m : water vapour, aerosol corrections, cirrus clouds estimation  
+첫 10개는 VNIR spectrum, 마지막 3개는 SWIR spectrum  
+Clerc and MPC Team(2018)에 의하면 S2는 band끼리 잘못 등록된 것도 거의 없어 높은 confidence를 갖는 데이터 셋이다.(?)  
+B10 제외  
+Copernicus Services Data Hub에서 무료 다운 가능  
+이 실험에서 2A(12.2016~ 11.2017), 2B(07.2017~ 11.2017)를 사용하였으며 global 하게 적용되도록 기후, 지형따라 다양하게 randomly 뽑히게하였고, undefined pixel이 있는 tile은 사용하지 않는다.  
+
+## 4. Method  
+![image](https://user-images.githubusercontent.com/55138488/87337300-33925280-c57e-11ea-968d-4cdc65db400a.png)
 
