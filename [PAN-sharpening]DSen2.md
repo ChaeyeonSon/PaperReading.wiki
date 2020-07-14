@@ -76,7 +76,7 @@ UIQ : universal image quality index : evaluates the reconstructed image in terms
   
 ### 5.3. Evaluation at lower scale  
 - 2x upsampling(40m->20m)  
-<img src="https://user-images.githubusercontent.com/55138488/87383768-1e94de00-c5d5-11ea-855c-86dc240c64f3.png" width="50%">   
+<img src="https://user-images.githubusercontent.com/55138488/87383768-1e94de00-c5d5-11ea-855c-86dc240c64f3.png" width="50%"> <img src="https://user-images.githubusercontent.com/55138488/87389713-37f05700-c5e2-11ea-92c0-b3f51a11c71c.png" width="40%">     
 
  > Superres 같은 최신 기술보다 RMSE를 48% 감소 외에도 모두 우세, VDSen이 DSen보다 전체적으로 성능이 더 뛰어나긴 하다.      
  > 80m->40m 실험도 진행; 40->20보다는 결과가 나쁘지만 다른 baseline들보다는 우세 => lower scale training이 합리적이다.
