@@ -1,4 +1,5 @@
-# Super resolution of Sentinel 2 images: Learning a globally applicable deep neural network
+# Super resolution of Sentinel 2 images: Learning a globally applicable deep neural network  
+https://arxiv.org/pdf/1803.04271.pdf  
 Sentinel-2 위성영상은 13개의 spectral band로 되어있고, virtually infinite 한 양의 데이터로 매우 다양한 기후와 지형을 커버하고 있다.  
 학습은 real Sentinel-2를 downsampling 한 LR에서 학습하여 40->20m GSD, 360->60m GSD 학습.  
 RMSE에서는 기존보다 거의 50퍼정도 좋은 성능을 보이고, spectral 특징 보존을 더욱 잘한다.
@@ -48,8 +49,8 @@ lambda=0.1
 BN이 없는 이유는 이미지의 flexibility를 줄이는 역할을 하기 때문이다.  
 skip connection -> complete network learns the additive correction from the bilinearly upsampled image to the desired ouput.??  
 ### 4.4. Deep and very deep networks  
-- d= 6, f=128 : 14 conv, 1.8M weights 
-- d= 32, f=256 : 66 conv, 37.8M weights  
+- d= 6, f=128 : 14 conv, 1.8M weights (DSen)  
+- d= 32, f=256 : 66 conv, 37.8M weights (VDSen)  
 very deep이 학습 시간은 2배, 예측 시간은 5배까지 느리며 free parameter 증가 대비 gain 이 적다.  
 ### 4.5. Training details  
 - 수렴이 빠르고 결과가 잘 전달되므로 L1 사용  
@@ -65,5 +66,18 @@ too unique to generalise to unseen locations.??
 ### 5.1. Implementation details  
 ![image](https://user-images.githubusercontent.com/55138488/87378556-0323d600-c5c9-11ea-9ad4-095aa40c3e01.png)  
 
-15 test images, each with a size of 110×110 km^2 -> 5490×5490 pixels at 20 m GSD /1830×1830 pixels at 60 m GSD.
-lr = 1e-4
+15 test images, each with a size of 110×110 km^2 -> 5490×5490 pixels at 20 m GSD /1830×1830 pixels at 60 m GSD.  
+lr = 1e-4 -> 5 연속 epoch만큼 validation loss가 감소하지 않으면 0.5만큼 감소  
+
+### 5.2. Baselines and evaluation metrics  
+<img src="https://user-images.githubusercontent.com/55138488/87383539-78e16f00-c5d4-11ea-9893-effc51c27799.png" width="30%"> <img src="https://user-images.githubusercontent.com/55138488/87383567-96163d80-c5d4-11ea-9e4c-b52f1f85413e.png" width="30%">   
+### 5.3. Evaluation at lower scale  
+- 2x upsampling(40m->20m)  
+<img src="https://user-images.githubusercontent.com/55138488/87383768-1e94de00-c5d5-11ea-855c-86dc240c64f3.png" width="50%">   
+> Superres 같은 최신 기술보다 RMSE를 48% 감소, VDSen이 DSen보다 성능이 더 뛰어나긴 하다.   
+> 
+
+- 6x upsampling(360m->60m)    
+![image](https://user-images.githubusercontent.com/55138488/87383821-45ebab00-c5d5-11ea-98f2-625b321082c3.png)   
+
+### 5.4. Evaluation at the original scale  
