@@ -74,10 +74,34 @@ lr = 1e-4 -> 5 연속 epoch만큼 validation loss가 감소하지 않으면 0.5�
 ### 5.3. Evaluation at lower scale  
 - 2x upsampling(40m->20m)  
 <img src="https://user-images.githubusercontent.com/55138488/87383768-1e94de00-c5d5-11ea-855c-86dc240c64f3.png" width="50%">   
-> Superres 같은 최신 기술보다 RMSE를 48% 감소, VDSen이 DSen보다 성능이 더 뛰어나긴 하다.   
-> 
+
+ > Superres 같은 최신 기술보다 RMSE를 48% 감소 외에도 모두 우세, VDSen이 DSen보다 전체적으로 성능이 더 뛰어나긴 하다.      
+ > 80m->40m 실험도 진행; 40->20보다는 결과가 나쁘지만 다른 baseline들보다는 우세 => lower scale training이 합리적이다.
 
 - 6x upsampling(360m->60m)    
 ![image](https://user-images.githubusercontent.com/55138488/87383821-45ebab00-c5d5-11ea-98f2-625b321082c3.png)   
 
+> upsampling 배율이 높을수록 VDSen이 DSen보다 더 성능이 좋다.  
+> 2x upsampling보다 baselines 대비 성능 향상이 더욱 좋다.
+
 ### 5.4. Evaluation at the original scale  
+![image](https://user-images.githubusercontent.com/55138488/87387184-26588080-c5dd-11ea-87a9-1917472474eb.png)  
+ground truth가 없으므로 육안 검사를 하는데 눈으로 보기에는 결과들이 10m GSD 품질의 이미지들과 perceptual quality가 비슷해 보인다.  
+
+### 5.5. Suitability of pan-sharpening methods  
+best-performing PAN sharpening methods
+![image](https://user-images.githubusercontent.com/55138488/87387508-d1693a00-c5dd-11ea-9be8-87ac4dc42907.png)  
+Pan-Sharpening은 검증된 SR을 대신할 수 없으며, Sentinel-2에 적합하지 않다.  
+많은 논문들이 대역별 오류를 보여주지 않아서 B11과 B12에서 어려움이 가려진다.
+
+## 6. Discussion  
+### 6.1. Different network configurations  
+- DSen2같은 적당한 크기의 네트워크는 충분히 좋은 성능을 보인다.  
+- VDSen2같은 매우 깊은 네트워크는 gain의 효율이 좋지 않고, 특이하게 오버핏 경향이 강하지 않다.   
+- 모래시계처럼 생긴 구조 지양, pooling은 local detail을 떨어뜨릴 위험이 있기 때문.  
+- 적절한 depth? 하드웨어만 준비되어 있다면 VDSen이 DSen보다 나을 수도... 하지만 GPU 제한되어있다면 DSen이 좋다.  
+- 상대적으로 쉬운 지상의 커버나 정확도가 크게 필요하지 않다면 DSen(d=6)보다도 block 개수 낮출 수도 있다.  
+### 6.2 Timing  
+![image](https://user-images.githubusercontent.com/55138488/87388144-2bb6ca80-c5df-11ea-9ef4-16925357b727.png)  
+### 6.3. Open-source publication of our models  
+https://github.com/lanha/DSen2  
