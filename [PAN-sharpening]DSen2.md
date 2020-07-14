@@ -68,7 +68,12 @@ very deep이 학습 시간은 2배, 예측 시간은 5배까지 느리며 free p
 lr = 1e-4 -> 5 연속 epoch만큼 validation loss가 감소하지 않으면 0.5만큼 감소  
 
 ### 5.2. Baselines and evaluation metrics  
-<img src="https://user-images.githubusercontent.com/55138488/87383539-78e16f00-c5d4-11ea-9893-effc51c27799.png" width="30%"> <img src="https://user-images.githubusercontent.com/55138488/87383567-96163d80-c5d4-11ea-9e4c-b52f1f85413e.png" width="30%">   
+<img src="https://user-images.githubusercontent.com/55138488/87383539-78e16f00-c5d4-11ea-9893-effc51c27799.png" width="30%"> <img src="https://user-images.githubusercontent.com/55138488/87383567-96163d80-c5d4-11ea-9e4c-b52f1f85413e.png" width="30%">  
+SRE : signal to reconstruction error ratio : measures the error relative to the power of the signal  
+SAM : spectral angle mapper : the angular deviation between true and estimated spectral signatures, complimentary to the
+two previous ones, and quite useful for some applications, in that it measures how faithful the relative spectral distribution of a pixel is reconstructed, while ignoring absolute brightness.   
+UIQ : universal image quality index : evaluates the reconstructed image in terms of luminance, contrast, and structure
+  
 ### 5.3. Evaluation at lower scale  
 - 2x upsampling(40m->20m)  
 <img src="https://user-images.githubusercontent.com/55138488/87383768-1e94de00-c5d5-11ea-855c-86dc240c64f3.png" width="50%">   
