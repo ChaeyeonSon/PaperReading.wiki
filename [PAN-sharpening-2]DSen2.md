@@ -95,7 +95,8 @@ ground truth가 없으므로 육안 검사를 하는데 눈으로 보기에는 �
 best-performing PAN sharpening methods
 ![image](https://user-images.githubusercontent.com/55138488/87387508-d1693a00-c5dd-11ea-9be8-87ac4dc42907.png)  
 Pan-Sharpening은 검증된 SR을 대신할 수 없으며, Sentinel-2에 적합하지 않다.  
-많은 논문들이 대역별 오류를 보여주지 않아서 B11과 B12에서 어려움이 가려진다.
+많은 논문들이 대역별 오류를 보여주지 않아서 B11과 B12에서 어려움이 가려진다.  
+> 그런데 본인은 PAN으로 4 channel 사용해놓고 비교 모델들은 1 channel 사용... 사기다...
 
 ## 6. Discussion  
 ### 6.1. Different network configurations  
