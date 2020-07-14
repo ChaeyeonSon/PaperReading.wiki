@@ -57,10 +57,8 @@ very deep이 학습 시간은 2배, 예측 시간은 5배까지 느리며 free p
 - small random values with HeUniform method로 initialize.  
 - Adam variant of SGD, Nesterov momentum  
 - 32x32 for T, 96x96 for S patch로 학습 => low-level의 local texture와 small semantic structures(buildings, small waterbodies ...) 를 잡을 수 있다.  
-We do not expect the latter to hold much information
-about the local pixel values, instead there is a certain danger that the large-scale layout of a limited training set it is
-too unique to generalise to unseen locations.??  
-예측 단계의 타일크기는 GPU 메모리에 의해 정해지며 boundary artifact를 피하고자 인접 타일들은 cropped with an overlap of 2 low-resolution input pixels, corresponding to 40 m for T2×, respectively 120 m for S6×. ??  
+- We do not expect the latter to hold much information about the local pixel values, instead there is a certain danger that the large-scale layout of a limited training set it is too unique to generalise to unseen locations.??  
+- 예측 단계의 타일크기는 GPU 메모리에 의해 정해지며 boundary artifact를 피하고자 인접 타일들은 cropped with an overlap of 2 low-resolution input pixels, corresponding to 40 m for T2×, respectively 120 m for S6×. ??  
 
 ## 5. Experimental Results
 ### 5.1. Implementation details  
