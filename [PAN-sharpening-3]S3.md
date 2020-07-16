@@ -41,5 +41,11 @@ m = mean filter(??)(31x31 box filter), element-wise multiplication, eta = 4, e =
 WV-3이 가장 작은 GSD(high resolution)을 갖고 있어 데이터 셋으로 사용.  
 32x32 size의 MS/ 128x128 PAN으로 학습, 0~1로 normalize  
 ![image](https://user-images.githubusercontent.com/55138488/87632333-23dc5f00-c774-11ea-8a6c-f89dd4e168a0.png)  
-![image](https://user-images.githubusercontent.com/55138488/87632541-951c1200-c774-11ea-9162-22f80b6e8d8f.png)
-![image](https://user-images.githubusercontent.com/55138488/87632467-6e5ddb80-c774-11ea-85e2-64e028b55145.png)-> moving에서 ghost같은 효과나 건물의 double edge가 많이 사라짐.
+- ERGAS : for spectral distortion, lower is better  
+- SCC : spatial correlation coefficient for spatial distortion, higher is better  
+- S3는 SCC는 높아지지만 ERGAS 수치는 약간 안 좋아진다.->ERGAS는 MS와 PAN의 spectral distortion을 계산하는데 MS-PAN misalign에는 효과적이지않다.???  
+- 더욱 효과적인 metric, n-ERGAS 제안 -> 여러개의 pixel translation에 대해 144개 이미지를 얻고 이 이미지와 MS input을 비교해 여러개의 ERGAS 점수를 얻은 후 smallest score를 최종 score 로 선택.   
+- 기존 loss는 두 metric 점수가 같은 것에 비해 S3 적용한 것은 ERGAS 보다는 모두 더 낮은 점수(좋은 성능)를 얻었다.->실제로 spectral distortion을 minimize 하려고 노력한다.  
+![image](https://user-images.githubusercontent.com/55138488/87632631-baa91b80-c774-11ea-80ef-9d199c25043d.png)
+![image](https://user-images.githubusercontent.com/55138488/87632467-6e5ddb80-c774-11ea-85e2-64e028b55145.png)  
+-> moving에서 ghost같은 효과나 건물의 double edge가 많이 사라짐.
