@@ -45,8 +45,13 @@ WV-3이 가장 작은 GSD(high resolution)을 갖고 있어 데이터 셋으로 
 > SCC : spatial correlation coefficient for spatial distortion, higher is better  
 - S3는 SCC는 높아지지만 ERGAS 수치는 약간 안 좋아진다.->ERGAS는 MS와 PAN의 spectral distortion을 계산하는데 MS-PAN misalign에는 효과적이지않다.???  
 - 더욱 효과적인 metric, n-ERGAS 제안 -> 여러개의 pixel translation에 대해 144개 이미지를 얻고 이 이미지와 MS input을 비교해 여러개의 ERGAS 점수를 얻은 후 smallest score를 최종 score 로 선택.   
-- 기존 loss는 두 metric 점수가 같은 것에 비해 S3 적용한 것은 ERGAS 보다는 모두 더 낮은 점수(좋은 성능)를 얻었다.->실제로 spectral distortion을 minimize 하려고 노력한다.  
-- 
+- 기존 loss는 두 metric(ERGAS, n-ERGAS) 점수가 비슷한 반면 S3 적용한 것은 ERGAS 보다는 모두 더 낮은 점수(좋은 성능)를 얻었다.-> 실제로 spectral distortion을 minimize 하려고 노력한다.  
 ![image](https://user-images.githubusercontent.com/55138488/87632631-baa91b80-c774-11ea-80ef-9d199c25043d.png)
 ![image](https://user-images.githubusercontent.com/55138488/87632467-6e5ddb80-c774-11ea-85e2-64e028b55145.png)  
--> moving에서 ghost같은 효과나 건물의 double edge가 많이 사라짐.
+-> moving에서 ghost같은 효과나 건물의 double edge가 많이 사라짐. 가장자리에도 artifact 안보이고 더욱 edge, 지붕, 자동차 
+등이 더욱 sharp한 결과를 얻을 수 있으나 자동차 주변에서 여전히 spectral artifact가 보여 개선의 여지가 존재.  
+=> S3 loss는 향상된 시각적 품질과 적은 artifact의 이미지를 위해 다양한 네트워크에 적용 가능.  
+=> WV3가 아닌 다른 데이터셋(WV2, K3A)로 훈련한 DSen2-S3 는 spectral 왜곡은 약간 높지만 spatial detail은 PAN과 훨씬 유사하기 때문에 다른 유형의 위성 데이터셋에도 효과적이다.  
+![image](https://user-images.githubusercontent.com/55138488/87900048-200b4e00-ca8e-11ea-91c2-28fc3b4a4397.png)  
+-> correlation map을 사용하지 않을 경우 artifact가 사라지지 않으며 spectral 왜곡이 움직이는 자동차 주변에서 더 많이 보인다.  
+-> correlation 은 S3 Loss에서 매우 중요한 역할.
