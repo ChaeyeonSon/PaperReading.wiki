@@ -1,10 +1,10 @@
 # S3: A Spectral-Spatial Structure Loss for Pan-Sharpening Networks  
 https://arxiv.org/pdf/1906.05480.pdf  
-PAN sharpening: LR의 Multi spectral(MS) image와 HR의 panchromatic(PAN) 이미지를 가지고 PAN의 Resolution의 MS 이미지 생성.  
-PAN과 MS는 많은 pixel misalignment가 존재 가능.  
-기존에는 단순 L1 등으로 spectral loss만 최소화했었는데 이는 strong edge에서 double-edge artifacts나 움직이는 물체에서 고스팅 효과가 나타나기도 한다.  
-**correlation map을 기반으로 하는 기발한 Spectral-spatial Structure(S3) loss function제안.**  
-다양한 CNN 구조에서 적용 가능.  
+- PAN sharpening: LR의 Multi spectral(MS) image와 HR의 panchromatic(PAN) 이미지를 가지고 PAN의 Resolution의 MS 이미지 생성.  
+- PAN과 MS는 많은 pixel misalignment가 존재 가능.  
+- 기존에는 단순 L1 등으로 spectral loss만 최소화했었는데 이는 strong edge에서 double-edge artifacts나 움직이는 물체에서 고스팅 효과가 나타나기도 한다.  
+- **correlation map을 기반으로 하는 기발한 Spectral-spatial Structure(S3) loss function제안.**  
+- 다양한 CNN 구조에서 적용 가능.  
 
 ## 1. Introduction  
 ### A. Related Work  
@@ -31,11 +31,14 @@ GSD가 작을수록 misalignment가 커지는데 acquisition time 차이가 피�
 M^ is grayed M, correlation map S  
 (cov는 왤까)
 ![image](https://user-images.githubusercontent.com/55138488/87631494-5edd9300-c772-11ea-982a-2e0d0aee7c33.png)  
-m = mean filter(??)(31x31 box filter), element-wise multiplication, eta = 4, e = small value  
-<img src="https://user-images.githubusercontent.com/55138488/87631608-a49a5b80-c772-11ea-81b8-86fa4f72dc2f.png" height="50">   
-<img src="https://user-images.githubusercontent.com/55138488/87631623-acf29680-c772-11ea-830e-fae6c0bc7160.png" height="60">    
-<img src="https://user-images.githubusercontent.com/55138488/87631735-ec20e780-c772-11ea-85f3-9bf1c3caf27a.png" height="60">    
-=> **L_S3 = L_c + w_a*L_a** , w_a = 1(weighting value)
+m = mean filter(31x31 box filter, 1로 가득찬 filter), element-wise multiplication, gamma = 4, e = small value   
+correlation map인 S 가 loss의 weight가 되는 것이다.  
+spectral loss <img src="https://user-images.githubusercontent.com/55138488/87631608-a49a5b80-c772-11ea-81b8-86fa4f72dc2f.png" height="50">   
+spatial loss <img src="https://user-images.githubusercontent.com/55138488/87631623-acf29680-c772-11ea-830e-fae6c0bc7160.png" height="60"> -> edge map, 2-S는      
+<img src="https://user-images.githubusercontent.com/55138488/87631735-ec20e780-c772-11ea-85f3-9bf1c3caf27a.png" height="60">   
+(correlation이 높은 곳은 color에 대해 더욱 feedback, 낮은 곳은 edge에 대해 더욱 feedback)   
+=> **L_S3 = L_c + w_a*L_a** , w_a = 1(weighting value)  
+(모든 hyper parameter 는 halo artifact 등의 다양한 부작용이 생기지 않도록 유의하며 조절)  
 
 ## 3. EXPERIMENT RESULTS AND DISCUSSIONS  
 WV-3이 가장 작은 GSD(high resolution)을 갖고 있어 데이터 셋으로 사용.  
@@ -43,7 +46,7 @@ WV-3이 가장 작은 GSD(high resolution)을 갖고 있어 데이터 셋으로 
 ![image](https://user-images.githubusercontent.com/55138488/87632333-23dc5f00-c774-11ea-8a6c-f89dd4e168a0.png)  
 > ERGAS : for spectral distortion, lower is better  
 > SCC : spatial correlation coefficient for spatial distortion, higher is better  
-- S3는 SCC는 높아지지만 ERGAS 수치는 약간 안 좋아진다.->ERGAS는 MS와 PAN의 spectral distortion을 계산하는데 MS-PAN misalign에는 효과적이지않다.???  
+- S3는 SCC는 높아지지만 ERGAS 수치는 약간 안 좋아진다.->ERGAS는 MS와 PAN의 spectral distortion을 계산하는데 MS-PAN misalign에는 효과적이지않다. 단순히 color 이미지의 위치 관계만 계산하고 alignment가 달라지는 것 고려 x.    
 - 더욱 효과적인 metric, n-ERGAS 제안 -> 여러개의 pixel translation에 대해 144개 이미지를 얻고 이 이미지와 MS input을 비교해 여러개의 ERGAS 점수를 얻은 후 smallest score를 최종 score 로 선택.   
 - 기존 loss는 두 metric(ERGAS, n-ERGAS) 점수가 비슷한 반면 S3 적용한 것은 ERGAS 보다는 모두 더 낮은 점수(좋은 성능)를 얻었다.-> 실제로 spectral distortion을 minimize 하려고 노력한다.  
 ![image](https://user-images.githubusercontent.com/55138488/87632631-baa91b80-c774-11ea-80ef-9d199c25043d.png)
