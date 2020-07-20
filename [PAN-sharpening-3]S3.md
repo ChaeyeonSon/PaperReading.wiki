@@ -33,8 +33,8 @@ M^ is grayed M, correlation map S
 ![image](https://user-images.githubusercontent.com/55138488/87631494-5edd9300-c772-11ea-982a-2e0d0aee7c33.png)  
 m = mean filter(31x31 box filter, 1로 가득찬 filter), element-wise multiplication, gamma = 4, e = small value   
 correlation map인 S 가 loss의 weight가 되는 것이다.  
-spectral loss <img src="https://user-images.githubusercontent.com/55138488/87631608-a49a5b80-c772-11ea-81b8-86fa4f72dc2f.png" height="50">   
-spatial loss <img src="https://user-images.githubusercontent.com/55138488/87631623-acf29680-c772-11ea-830e-fae6c0bc7160.png" height="60"> -> edge map, 2-S는      
+spectral loss <img src="https://user-images.githubusercontent.com/55138488/87631608-a49a5b80-c772-11ea-81b8-86fa4f72dc2f.png" height="50"> -> color map 에 correltation으로 weight  
+spatial loss <img src="https://user-images.githubusercontent.com/55138488/87631623-acf29680-c772-11ea-830e-fae6c0bc7160.png" height="60"> -> edge map 에 2-S(음의 correlation)으로 weight   
 <img src="https://user-images.githubusercontent.com/55138488/87631735-ec20e780-c772-11ea-85f3-9bf1c3caf27a.png" height="60">   
 (correlation이 높은 곳은 color에 대해 더욱 feedback, 낮은 곳은 edge에 대해 더욱 feedback)   
 => **L_S3 = L_c + w_a*L_a** , w_a = 1(weighting value)  
