@@ -31,10 +31,10 @@ CAP가 HF detail on I_ps를 만들고, 다른 loss term 들이 color fidelity를
 ![image](https://user-images.githubusercontent.com/55138488/90099154-c4726e80-dd74-11ea-8f20-c3d45d4fc333.png)  
 
 **2. Guided re-colorization**  
-guided re-colorization(RC)가 CNN으로 만들어진 spectral fidelity를 closest MS clolor 를 이용해 향상시킬 것이라 생각.  
+guided re-colorization(RC)가 CNN으로 만들어진 spectral fidelity를 closest MS color 를 이용해 향상시킬 것이라 생각.  
 아래 그림 1 처럼 p1에 대한 진짜 색을 upscaled MS image의 local window에서 찾는다.
  ![image](https://user-images.githubusercontent.com/55138488/90097669-73ad4680-dd71-11ea-8db9-7288fe42885c.png)  
-
+하지만 이 방법은 HF detail이 사라지게 되므로 (1) YCbCr에서 Y-channel 로 guide된 RC image (2) high-frequency 로 guide 된 re-colorized image를 사용하는 approach를 선택한다.  
 ![image](https://user-images.githubusercontent.com/55138488/90103578-b412c180-dd7d-11ea-8dd9-eff5e715584d.png)  
 I_hf 는 I_ps에서 low frequency 정보 제거해서 얻어낸다.  
 <img src="https://user-images.githubusercontent.com/55138488/90103598-bd9c2980-dd7d-11ea-8b9f-8354e92dd9bf.png" width ="50%">->Favg 는 averaging filter(5x5)  
