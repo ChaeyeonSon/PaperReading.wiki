@@ -51,9 +51,11 @@ MS를 single band로 gray화시킨 것은 PAN 과 luminance 등에서 많은 차
 
 ## 4. Experiments and results  
 - dataset: WV3(0.3m GSD PAN & 1.2m GSD MS- only RGB)  
+
 **1. Implementation details**  
 - 50 epochs, batch size 8, Adam opt., lr=5*10^-5->1/2배 at epoch 30/40, WV3에서 5% 이상 pixel이 0이면 버림 => 11804 imgs, random augmentation(horizontal, vertical flip, cropping, change lum, brightness)
 - 기존 방법과 달리 original MS, PAN으로 학습.  
+
 **2. Results on WV3**  
  ![image](https://user-images.githubusercontent.com/55138488/90111937-4d47d500-dd8a-11ea-90e6-920b291df60c.png)  
 
