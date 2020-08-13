@@ -36,10 +36,10 @@ guided re-colorization(RC)가 CNN으로 만들어진 spectral fidelity를 closes
  ![image](https://user-images.githubusercontent.com/55138488/90097669-73ad4680-dd71-11ea-8db9-7288fe42885c.png)  
 
 ![image](https://user-images.githubusercontent.com/55138488/90103578-b412c180-dd7d-11ea-8dd9-eff5e715584d.png)  
-I_hf 는 I_ps에서 low frequency 정보 제거  
-![image](https://user-images.githubusercontent.com/55138488/90103598-bd9c2980-dd7d-11ea-8b9f-8354e92dd9bf.png)Favg 는 averaging filter(5x5)  
+I_hf 는 I_ps에서 low frequency 정보 제거해서 얻어낸다.  
+<img src="https://user-images.githubusercontent.com/55138488/90103598-bd9c2980-dd7d-11ea-8b9f-8354e92dd9bf.png" width ="50%">->Favg 는 averaging filter(5x5)  
 ps image 덕분에 rc image가 완벽히 align 가능하다. RC 모듈은 architecture에서 중간 블럭. hfrc image 는 post-processing에 luma(YCbCr에서 Y-channel로 가이드) RC image는 타겟에서 real-colors를 만들어내기위한 self-supervised signal로 사용.  
-![image](https://user-images.githubusercontent.com/55138488/90107398-b7a94700-dd83-11ea-8e21-4d26893325b3.png)yrc image는 학습에서 안정적임을 보임.  
+![image](https://user-images.githubusercontent.com/55138488/90107398-b7a94700-dd83-11ea-8e21-4d26893325b3.png)->yrc image는 학습에서 안정적임을 보임.  
 => 최종 loss 는 fidelity loss + RC loss
 
 **3. Network architecture**
