@@ -17,17 +17,17 @@ MS를 single band로 gray화시킨 것은 PAN 과 luminance 등에서 많은 차
 
 ## 3. Method
 **1. Color-aware perceptual loss**  
-perceptual loss : penealize the relationship between target pixel & neighboring pixels by receptive field  
+* perceptual loss : penealize the relationship between target pixel & neighboring pixels by receptive field  
 ![image](https://user-images.githubusercontent.com/55138488/90098988-752c3e00-dd74-11ea-8738-0a0da9f4f6b6.png)  
-L=3인데 이때 <img src="https://user-images.githubusercontent.com/55138488/90105571-128d6f00-dd81-11ea-8187-4b2c67cca8b5.png" width="50%"> 에서 conv 1_2, 2_2, 3_4 까지가 layer 1, 2, 3이다.
+* 여기서 L=3인데 이때 <img src="https://user-images.githubusercontent.com/55138488/90105571-128d6f00-dd81-11ea-8187-4b2c67cca8b5.png" width="50%"> 에서 conv 1_2, 2_2, 3_4 까지가 layer 1, 2, 3이다.
 
-상응하는 color MS image와 grayscaled-inverted MS image의 특징 차이를 측정하기위한 weight를 얻고자 함. 차이가 클수록 특징은 color 와 brightness에 sensible  
+* 상응하는 color MS image와 grayscaled-inverted MS image의 특징 차이를 측정하기위한 weight를 얻고자 함. 차이가 클수록 특징은 color 와 brightness에 sensible  
 ![image](https://user-images.githubusercontent.com/55138488/90101058-ecfc6780-dd78-11ea-8956-f273515f5e61.png)![image](https://user-images.githubusercontent.com/55138488/90099030-8aa16800-dd74-11ea-94fb-f21d679ea2e2.png)   
 
-max pooling 으로 size를 줄여 shift invariance를 주고자 했다. -> 작은 size에서는 misalignment가 사라지며 back propagation 때도 misalignment가 생긴 부분에서 gradient를 주기 때문에 better.  
+* max pooling 으로 size를 줄여 shift invariance를 주고자 했다. -> 작은 size에서는 misalignment가 사라지며 back propagation 때도 misalignment가 생긴 부분에서 gradient를 주기 때문에 better.  
 ![image](https://user-images.githubusercontent.com/55138488/90100483-c0941b80-dd77-11ea-9628-f1890b075bb1.png)   
 
-CAP가 HF detail on I_ps를 만들고, 다른 loss term 들이 color fidelity를 enforce한다.
+* CAP가 HF detail on I_ps를 만들고, 다른 loss term 들이 color fidelity를 enforce한다.
 ![image](https://user-images.githubusercontent.com/55138488/90099154-c4726e80-dd74-11ea-8f20-c3d45d4fc333.png)  
 
 **2. Guided re-colorization**  
@@ -36,7 +36,7 @@ CAP가 HF detail on I_ps를 만들고, 다른 loss term 들이 color fidelity를
  ![image](https://user-images.githubusercontent.com/55138488/90097669-73ad4680-dd71-11ea-8db9-7288fe42885c.png)  
 * 하지만 이 방법은 HF detail이 사라지게 되므로 (1) YCbCr에서 Y-channel 로 guide된 RC image (2) high-frequency 로 guide 된 re-colorized image를 사용하는 approach를 선택한다.  
 ![image](https://user-images.githubusercontent.com/55138488/90103578-b412c180-dd7d-11ea-8dd9-eff5e715584d.png)  
-I_hf 는 I_ps에서 low frequency 정보 제거해서 얻어낸다.  
+* I_hf 는 I_ps에서 low frequency 정보 제거해서 얻어낸다.  
 <img src="https://user-images.githubusercontent.com/55138488/90103598-bd9c2980-dd7d-11ea-8b9f-8354e92dd9bf.png" width ="50%">->Favg 는 averaging filter(5x5)  
 * ps image 덕분에 rc image가 완벽히 align 가능하다. RC 모듈은 architecture에서 중간 블럭.  
 * hfrc image 는 post-processing에 luma(YCbCr에서 Y-channel로 가이드) RC image는 타겟에서 real-colors를 만들어내기위한 self-supervised signal로 사용.  
