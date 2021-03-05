@@ -9,3 +9,33 @@
 => irregular mask를 다루기 위해 partial convolutional layer를 제안한다. 
 - **partial convolutional layer** : masked and re-normalized conv를 mask-update step으로 만드는 것. segmentation-aware conv에서 참조하지만 이 논문에서는 binary mask가 주어졌을 때 각 레이어에서 non-hole region에 따라 결과가 정해진다.  
 - **automatic mask update step**을 통해 unmasked 부분에서 마스크를 지워나간다. -> 충분한 레이어가 있으면 큰 마스크도 제거 가능.  
+
+## 2. Related Work
+- Non-learning : only handle narrow holes
+> patch-based method(large computation cost)
+- Deep learning based method 
+> Content Encoder 결과를 postprocessing 함. refinement network도 사용하기도 하고, global&local discriminator를 활용하기도 하고, poisson blending을 postprocessing으로 사용.
+> mask placeholder value를 무시하려는 노력 > latent space에서 corrupted image에 closest encoding 찾기, 외부 데이터 없이 스스로 corrupted image 완성 -> 하지만 매 이미지마다 다른 하이퍼 파라미터 필요, 여러번 반복 필수
+- 이 논문은 hole region에서 placeholder value에 의존하지 않고 single feedforward pass와 skip link 이용으로 좋은 결과가 나온다.
+-  masked or reweighted convolution operation의 활용이라고 할 수 있다. (ex. pixelCNN, soft attention mask, reweighted convolution, shepard convolution, mask convolution->reweighting denominator and updated mask)
+
+## 3. Approach
+### 3.1 Partial Convolutional Layer
+W는 conv filter weight, b는 bias, X는 feature value, M은 corresponding binary mask  
+![image](https://user-images.githubusercontent.com/55138488/110076755-5cdf4780-7dc8-11eb-9d0e-12417685588f.png)  
+The scaling factor sum(1)/sum(M) 는 마스크가 없는 input(=valid input)의 다양한 양을 조정하기 위해 적절한 스케일링을 위해 적용.  
+valid input이 하나라도 있으면 그 location은 valid하다고 1로 마크하고 아닐 경우 0으로 해서 mask를 업데이트 한다.  
+### 3.2 Network Architecture and Implementation  
+**Implementation** straight forward implementation은 binary mask를 정의하고 partial 과 같은 사이즈의 커널로 fixed convolution을 이용해 업데이트한다.  
+**Network Design** UNet-like architecture, skip link는 두개의 feature map과 두 개의 mask를 각각 concat하여 다음 partial conv의 feature과 mask input으로 사용한다. 마지막 partial conv에서는 모델이 non=hole pixel을 복사하도록 original input과 original mask를 concat하여 포함한다.  
+**Partial Convolution as Padding** 보통의 패딩대신 이미지 경계에서 적절한 masking으로 partial conv를 사용했는데 이로인해 inpainted content 의 image 경계에서 invalid value에 영향을 받지 않게 되었다.  
+
+### 3.3 Loss Functions
+- ![image](https://user-images.githubusercontent.com/55138488/110080634-0f65d900-7dce-11eb-812b-944c6619b809.png)  
+- ![image](https://user-images.githubusercontent.com/55138488/110080700-2e646b00-7dce-11eb-9fd2-23e3461f2acd.png)  
+I_comp는 raw output 이지만 non-hole pixel들은 GT로 설정된 image이다. N은 ![image](https://user-images.githubusercontent.com/55138488/110081429-412b6f80-7dcf-11eb-98b7-1e587eb11209.png)에서 element 개수이고, ![image](https://user-images.githubusercontent.com/55138488/110081429-412b6f80-7dcf-11eb-98b7-1e587eb11209.png)
+는 pretrained VGG-16의 higher level feature space로 I를 project한 것이고, 이때 p는 p번째 activation map(pool1, pool2, pool3 사용)을 의미. 이 activation map들의 l1을 구한 것이 perceptual loss.  
+- ![image](https://user-images.githubusercontent.com/55138488/110081686-a717f700-7dcf-11eb-8ab0-e01b7943074d.png)  
+autocorrelation(Gram matrix)을 각 feature map에 적용하고 L1을 구한 것이 style-loss
+- ![image](https://user-images.githubusercontent.com/55138488/110082621-f14da800-7dd0-11eb-936c-ca91adae0a3e.png)  
+K_p는 normalization factor 1/(C_p*H_p*W_p)
