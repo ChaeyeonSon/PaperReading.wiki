@@ -60,6 +60,10 @@ hole size에 따라 6개의 카테고리로 나눠서 각 카테고리마다 100
 Conv는 hole placeholder values를 조정하는데 있어 distinct artifact가 생긴 것이 보임.
 ![image](https://user-images.githubusercontent.com/55138488/110091810-36c3a280-7ddc-11eb-8147-839f6fab49a5.png)  
 ![image](https://user-images.githubusercontent.com/55138488/110092208-ae91cd00-7ddc-11eb-9a1a-7ea7f3d0cb50.png)  
+User study로 limited time 과 unlimited time 실험 수행/ image boundary 근처에 홀이 있는 경우와 없는 경우도 따로 report.  
+-unlimited time: 다른 방식으로 만들어진 두 사진을 보고 시간 제한 없이 무엇이 더 realistic 한지 평가
+-limited time: GT와 모든 방법을 비교해서 어떤 것이 더 natural 한지 선택  
+=> 논문 method가 대부분 케이스에서 different time periods 와 hole-to-image area ratios에서 가장 우수함을 보임.
 
 ## 5. Discussion & Extension
 - limitation : 문에서 bar 같은 sparsely structure image에 대해서는 실패했고, 가장 큰 구멍들에 대해서는 잘 안됐다. 
