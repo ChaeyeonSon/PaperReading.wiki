@@ -36,6 +36,17 @@ valid input이 하나라도 있으면 그 location은 valid하다고 1로 마크
 I_comp는 raw output 이지만 non-hole pixel들은 GT로 설정된 image이다. N은 ![image](https://user-images.githubusercontent.com/55138488/110081429-412b6f80-7dcf-11eb-98b7-1e587eb11209.png)에서 element 개수이고, ![image](https://user-images.githubusercontent.com/55138488/110081429-412b6f80-7dcf-11eb-98b7-1e587eb11209.png)
 는 pretrained VGG-16의 higher level feature space로 I를 project한 것이고, 이때 p는 p번째 activation map(pool1, pool2, pool3 사용)을 의미. 이 activation map들의 l1을 구한 것이 perceptual loss.  
 - ![image](https://user-images.githubusercontent.com/55138488/110081686-a717f700-7dcf-11eb-8ab0-e01b7943074d.png)  
-autocorrelation(Gram matrix)을 각 feature map에 적용하고 L1을 구한 것이 style-loss
+autocorrelation(Gram matrix)을 각 feature map에 적용하고 L1을 구한 것이 style-loss.  
+K_p는 normalization factor 1/(C_p*H_p*W_p)  
 - ![image](https://user-images.githubusercontent.com/55138488/110082621-f14da800-7dd0-11eb-936c-ca91adae0a3e.png)  
-K_p는 normalization factor 1/(C_p*H_p*W_p)
+TV loss 는 hole 지역의 1-pixel dilation region인 R에서 smoothing penalty
+- 최종 loss ![image](https://user-images.githubusercontent.com/55138488/110087124-98810e00-7dd6-11eb-9ceb-58f4de41393c.png)   
+- ablation study  
+![image](https://user-images.githubusercontent.com/55138488/110087415-f7df1e00-7dd6-11eb-9e90-99f2212816e7.png)  
+b-> style loss 필요, f-> style loss 가 작으면 fish scale 아티팩트, j-> perceputal loss가 없으면 grid-shaped  
+
+## 4. Experiment
+### 4.1 Irregular Mask Dataset 
+mask data(random streaks and holes of arbitrary shapes): 55116 training / 24866 testing (512x512 size) -> add random dilation, rotation, cropping 해서 train과 test 진행, 또 image border에 mask가 있는 경우와 없는 경우로 test set 나눠서 진행, hole size에 따라 6개의 카테고리로 나눠서 각 카테고리마다 1000개의 mask를 포함하도록함.  
+### 4.2 Training Process
+**Trai
