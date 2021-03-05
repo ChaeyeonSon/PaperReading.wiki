@@ -47,6 +47,25 @@ b-> style loss 필요, f-> style loss 가 작으면 fish scale 아티팩트, j->
 
 ## 4. Experiment
 ### 4.1 Irregular Mask Dataset 
-mask data(random streaks and holes of arbitrary shapes): 55116 training / 24866 testing (512x512 size) -> add random dilation, rotation, cropping 해서 train과 test 진행, 또 image border에 mask가 있는 경우와 없는 경우로 test set 나눠서 진행, hole size에 따라 6개의 카테고리로 나눠서 각 카테고리마다 1000개의 mask를 포함하도록함.  
+mask data(random streaks and holes of arbitrary shapes): 55116 training / 24866 testing (512x512 size) -> add random dilation, rotation, cropping 해서 train과 test 진행
+또 image border에 mask가 있는 경우와 없는 경우로 test set 나눠서 진행
+hole size에 따라 6개의 카테고리로 나눠서 각 카테고리마다 1000개의 mask를 포함하도록함.  
 ### 4.2 Training Process
-**Trai
+**Training Data** ImageNet dataset, Places2 dataset, CelebA-HQ  
+**Initial Training and Fine-Tuning** 구멍들 때문에 구멍들의 mean, variance 가 계산되며 BN 사용시 문제가 나타난다. => 초반 트레이닝 때는 learning rate를 0.0002로 사용하며 BN을 학습시키고, 후에 0.00005의 lr로 encoder의 BN 파라미터를 고정시키고, decoder에서는 BN을 계속 사용했다.  
+### 4.5 Comparisons 
+![image](https://user-images.githubusercontent.com/55138488/110091304-a84f2100-7ddb-11eb-8e43-adef96910f1a.png)  
+![image](https://user-images.githubusercontent.com/55138488/110091745-21e70f00-7ddc-11eb-8017-69776fa2a4ee.png)  
+![image](https://user-images.githubusercontent.com/55138488/110091793-30352b00-7ddc-11eb-8240-59510d5211f2.png)  
+Conv는 hole placeholder values를 조정하는데 있어 distinct artifact가 생긴 것이 보임.
+![image](https://user-images.githubusercontent.com/55138488/110091810-36c3a280-7ddc-11eb-8147-839f6fab49a5.png)  
+![image](https://user-images.githubusercontent.com/55138488/110092208-ae91cd00-7ddc-11eb-9a1a-7ea7f3d0cb50.png)  
+
+## 5. Discussion & Extension
+- limitation : 문에서 bar 같은 sparsely structure image에 대해서는 실패했고, 가장 큰 구멍들에 대해서는 잘 안됐다. 
+- extension to image super resolution : 
+![image](https://user-images.githubusercontent.com/55138488/110092541-0d574680-7ddd-11eb-9668-9417f2b8e709.png)  
+
+
+
+
